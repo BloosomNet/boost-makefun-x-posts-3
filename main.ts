@@ -1,0 +1,18 @@
+// Boost X entry (Node 22+, standard library only).
+// The entry itself is the four posts on X listed in POSTS.json: two direct
+// replies and two quotes answering different @makefunai posts, each carrying
+// make.fun or @makefunai plus a play code, each target liked first.
+// This program copies POSTS.json to the output directory and exits 0.
+// Local check: mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+const botDir = process.env.MAKEFUN_BOT_DIR ?? "/bot";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+try {
+  copyFileSync(join(botDir, "POSTS.json"), join(outputDir, "POSTS.json"));
+} catch (err) {
+  console.error(`POSTS.json could not be copied: ${(err as Error).message}`);
+  process.exit(1);
+}
